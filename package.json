@@ -1,0 +1,12 @@
+{
+  "name": "hodhod-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HODHOD - tilt-controlled bird game",
+  "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
+  }
+}
