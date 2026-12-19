@@ -1,0 +1,26 @@
+name: Build HODHOD APK
+on:
+  push:
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: HODHOD-app
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HODHOD-apk
+          path: HODHOD-app/android/app/build/outputs/apk/debug/app-debug.apk
